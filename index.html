@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Detective • Picture mysteries for ages 3–8</title>
+<meta name="description" content="Follow the crumbs and solve watercolor picture mysteries together. Start with 225 free mysteries on Android. No ads or subscriptions.">
+<meta name="theme-color" content="#fffaed">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Little Detective • Who ate the cake?">
+<meta property="og:description" content="Can your little detective spot the clue? Explore 225 free picture mysteries on Android.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jenswindau.github.io/little-detective/cover.jpg">
+<link rel="canonical" href="https://jenswindau.github.io/little-detective/">
+<link rel="icon" href="fox.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#193d32;background:#fffaed;font:17px/1.5 system-ui,sans-serif}
+h1,h2,.brand{font-family:Georgia,serif;line-height:1.02;letter-spacing:-.045em;margin:0}
+header,footer,.hero,.wrap{width:min(1160px,91%);margin:auto}
+header,footer,.brand,.cta,.answers{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1rem;padding:18px 0;flex-wrap:wrap}
+header{border-bottom:1px solid #dfd5b9}
+.brand{font-size:clamp(22px,3vw,32px);font-weight:bold;gap:10px}
+.brand img{width:52px;height:52px;border-radius:16px}
+a{color:inherit;text-underline-offset:4px}
+header a{font-size:15px;font-weight:650}
+.hero{display:grid;grid-template-columns: .86fr 1.14fr;grid-template-areas:"question case" "download case";gap:22px 5%;padding:clamp(30px,5vw,76px) 0;align-items:center}
+.question{grid-area:question;align-self:end}
+.label{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#92441d;margin:0 0 14px}
+h1{font-size:clamp(62px,7vw,98px);text-wrap:balance}
+h1 em{color:#a44421;font-weight:inherit}
+.question p:last-child{font-size:clamp(18px,1.6vw,21px);margin:18px 0 0;max-width:35ch}
+.case{grid-area:case;background:#fffdf5;border:1px solid #d8bf8d;box-shadow:0 7px 0 #f0e2bd,0 16px 35px #70440e12;padding:9px;border-radius:25px;min-width:0}
+.scene{position:relative;aspect-ratio:1.35;overflow:hidden;border-radius:17px;background:#ece3bc}
+.scene img{width:100%;height:100%;object-fit:cover;object-position:center 51%;display:block}
+.answers{justify-content:center;gap:7px;margin:14px 0 6px}
+button{color:#193d32;background:#fff7de;border:1px solid #cbb682;border-radius:30px;padding:10px 18px;min-height:44px;cursor:pointer;font:650 16px system-ui}
+button:hover,button[aria-pressed=true]{background:#ffda84;border-color:#9d642d}
+button.correct{background:#23553f;color:white}
+:focus-visible{outline:3px solid #2077a3;outline-offset:3px}
+#answer{text-align:center;font-size:15px;margin:0 0 3px;min-height:1.6em}
+.download{grid-area:download;align-self:start}
+.cta{display:inline-flex;gap:12px;background:#174533;color:white;border-radius:15px;box-shadow:0 4px 0 #0b2f22;padding:13px 23px;font-weight:720;text-decoration:none;font-size:18px;justify-content:center}
+.cta:hover{background:#276048}
+.cta svg{width:23px;height:23px;fill:#ffda84}
+.note{font-size:15px;margin:14px 0 0}
+.inside{text-align:center;padding:58px 0;background:#e9efdc;border-block:1px solid #d4dec0}
+h2{font-size:clamp(36px,4vw,57px);text-wrap:balance}
+.inside p:not(.label),.details p{max-width:62ch;margin:18px auto 28px;text-wrap:pretty}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,3vw,36px);max-width:900px;margin:35px auto 0}
+.gallery img{width:100%;height:auto;border-radius:16px;box-shadow:0 6px 14px #193d321a;display:block}
+.details{text-align:center;padding:62px 0}
+.details p:last-child{font-size:15px;margin-bottom:0}
+footer{border-top:1px solid #dfd5b9;font-size:14px;padding-block:24px}
+footer a+a{margin-left:18px}
+@media(max-width:850px){
+.hero{grid-template-columns:1fr;grid-template-areas:"question" "case" "download";max-width:570px;text-align:center;padding:25px 0 36px;gap:18px}
+.question p:last-child{margin:10px auto 0;font-size:16px}
+h1{font-size:clamp(32px,9vw,52px)}
+.label{font-size:11px;margin-bottom:7px}
+.brand img{width:37px;height:37px;border-radius:11px}
+.brand{gap:6px}
+header{padding:11px 0;gap:4px}
+header a{font-size:13px}
+.case{padding:6px;border-radius:20px}
+.answers{margin-top:9px}
+button{font-size:14px;padding:8px clamp(8px,3.2vw,16px)}
+#answer{font-size:13px}
+.cta{width:min(100%,355px)}
+.note{font-size:14px}
+.inside,.details{padding-block:40px}
+.gallery{display:flex;overflow:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;margin-top:18px}
+.gallery img{width:min(75%,295px);flex:none;scroll-snap-align:center}
+footer{justify-content:center}
+}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="fox.png" alt="" width="52" height="52">Little Detective</div><a href="#parents">For parents</a></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div class="question">
+<p class="label">Picture mysteries • Ages 3–8</p>
+<h1 id="title">Who ate the <em>cake?</em></h1>
+<p>One slice is missing. Can your little detective follow the crumbs?</p>
+</div>
+<div class="case">
+<div class="scene"><img src="cake.png" width="1122" height="1402" fetchpriority="high" alt="A fox investigates a garden tea party. A trail of crumbs leads from the cake to a red stain on Rabbit’s apron. Bear and Hedgehog have clean aprons."></div>
+<div class="answers" role="group" aria-label="Who ate the cake?">
+<button type="button" data-hint="Bear’s apron is clean. Where do the crumbs lead?">Bear</button>
+<button type="button" data-hint="Yes! The crumbs lead to the jam on Rabbit’s apron.">Rabbit</button>
+<button type="button" data-hint="Look a little to the left. Who has a jam stain?">Hedgehog</button>
+</div>
+<p id="answer" role="status">Choose a suspect to check your guess.</p>
+<noscript>Look for the jam on Rabbit’s apron.</noscript>
+</div>
+<div class="download">
+<a class="cta" href="https://play.google.com/store/apps/details?id=com.littledetective.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v20l18-10z"/></svg>Download free on Google Play</a>
+<p class="note"><strong>225 free mysteries</strong> · Optional full-game unlock<br>No ads or subscriptions · Play offline</p>
+</div>
+</section>
+<section class="inside"><div class="wrap">
+<p class="label">Inside Little Detective</p>
+<h2>Every picture holds a clue.</h2>
+<p>Pick a world, listen to the question and tap the picture that solves the mystery. A hint can help when a clue is hard to spot. After each answer, discover why the clue fits.</p>
+<div class="gallery" tabindex="0" role="region" aria-label="Google Play screenshots. Swipe or scroll to explore.">
+<img src="worlds.jpg" width="1080" height="1920" loading="lazy" alt="Explore adventure worlds in Little Detective">
+<img src="mysteries.jpg" width="1080" height="1920" loading="lazy" alt="Solve picture mysteries by looking for clues in watercolor scenes">
+<img src="listen.jpg" width="1080" height="1920" loading="lazy" alt="Listen to a narrated question and discover the answer">
+</div></div></section>
+<section class="wrap details" id="parents">
+<p class="label">For parents</p>
+<h2>What’s included for free?</h2>
+<p>Start with 225 mysteries across 15 worlds. Children can earn 75 more mysteries in five gift worlds as they play. An optional one-time purchase unlocks all 1,575 mysteries across 105 worlds for life.</p>
+<a class="cta" href="https://play.google.com/store/apps/details?id=com.littledetective.app">Get Little Detective on Google Play</a>
+<p>Available in 10 languages on Android. Read-aloud questions use a matching voice installed on your device.</p>
+</section>
+</main>
+<footer><span>© Windau Studios</span><span><a href="https://jenswindau.github.io/little-detective-privacy/">Privacy policy</a><a href="mailto:jpw.support@gmail.com">Support</a></span></footer>
+<script>
+const choices=document.querySelectorAll('.answers button');
+choices.forEach((button,i)=>button.addEventListener('click',()=>{
+  choices.forEach(item=>{item.setAttribute('aria-pressed',String(item===button));item.classList.toggle('correct',item===button&&i===1)});
+  document.getElementById('answer').textContent=button.dataset.hint;
+}));
+</script>
+</body>
+</html>
