@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Little Detective • Picture mysteries for ages 3–8</title>
 <meta name="description" content="Follow the crumbs and solve watercolor picture mysteries together. Start with 225 free mysteries on Android. No ads or subscriptions.">
 <meta name="theme-color" content="#fffaed">
@@ -74,6 +74,35 @@ button{font-size:14px;padding:8px clamp(8px,3.2vw,16px)}
 .gallery img{width:min(75%,295px);flex:none;scroll-snap-align:center}
 footer{justify-content:center}
 }
+
+.note span{font-size:14px;color:#465c50}
+.cta{min-height:52px}
+#answer{line-height:1.4;text-wrap:balance}
+.case:has(.correct) #answer{color:#174533;font-weight:650}
+@media(max-width:850px){
+html{scroll-padding-bottom:calc(130px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(122px + env(safe-area-inset-bottom))}
+.hero{grid-template-areas:"question" "case";padding:16px 0 25px;gap:14px}
+.question p:last-child{line-height:1.35;max-width:35ch;margin-top:7px}
+.download{position:fixed;inset:auto 0 0;z-index:5;background:#fffaed;border-top:1px solid #d8bf8d;box-shadow:0 -5px 18px #193d3210;padding:10px 10px calc(8px + env(safe-area-inset-bottom))}
+.cta{width:min(100%,420px);font-size:17px;gap:8px;padding:10px 12px}
+.note{margin:9px 0 0;font-size:14px;line-height:1.35}
+.note span{font-size:12px}
+.parents-link{display:none}
+#answer{min-height:2.8em;display:grid;align-items:center;margin-bottom:0}
+.answers{margin-bottom:2px}
+.answers button{flex:1;padding-inline:4px}
+.details p{margin-bottom:12px}
+footer{padding-block:18px}
+}
+@media(max-width:850px) and (max-height:540px){
+.download{position:static;grid-area:download;padding:0;border:0;box-shadow:none}
+.hero{grid-template-areas:"download" "question" "case"}
+.parents-link{display:inline-flex}
+body{padding-bottom:0}
+html{scroll-padding-bottom:0}
+}
+@media(max-width:355px){.brand{font-size:19px}.note{font-size:13px}.cta{font-size:15px}}
 </style>
 </head>
 <body>
@@ -81,29 +110,29 @@ footer{justify-content:center}
 <main>
 <section class="hero" aria-labelledby="title">
 <div class="question">
-<p class="label">Picture mysteries • Ages 3–8</p>
+<p class="label">Android game  •  Ages 3–8</p>
 <h1 id="title">Who ate the <em>cake?</em></h1>
-<p>One slice is missing. Can your little detective follow the crumbs?</p>
+<p>Follow the crumbs together. Which friend took the missing slice?</p>
 </div>
 <div class="case">
 <div class="scene"><img src="cake.png" width="1122" height="1402" fetchpriority="high" alt="A fox investigates a garden tea party. A trail of crumbs leads from the cake to a red stain on Rabbit’s apron. Bear and Hedgehog have clean aprons."></div>
 <div class="answers" role="group" aria-label="Who ate the cake?">
 <button type="button" data-hint="Bear’s apron is clean. Where do the crumbs lead?">Bear</button>
-<button type="button" data-hint="Yes! The crumbs lead to the jam on Rabbit’s apron.">Rabbit</button>
+<button type="button" data-hint="Case solved! The crumbs lead to the jam on Rabbit’s apron.">Rabbit</button>
 <button type="button" data-hint="Look a little to the left. Who has a jam stain?">Hedgehog</button>
 </div>
-<p id="answer" role="status">Choose a suspect to check your guess.</p>
+<p id="answer" role="status">Pick a friend to check your guess.</p>
 <noscript>Look for the jam on Rabbit’s apron.</noscript>
 </div>
 <div class="download">
-<a class="cta" href="https://play.google.com/store/apps/details?id=com.littledetective.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v20l18-10z"/></svg>Download free on Google Play</a>
-<p class="note"><strong>225 free mysteries</strong> · Optional full-game unlock<br>No ads or subscriptions · Play offline</p>
+<a class="cta" href="https://play.google.com/store/apps/details?id=com.littledetective.app&amp;utm_source=little_detective_site&amp;utm_medium=referral&amp;utm_campaign=cake_main&amp;referrer=utm_source%3Dlittle_detective_site%26utm_medium%3Dreferral%26utm_campaign%3Dcake_main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v20l18-10z"/></svg>Get it free on Google Play</a>
+<p class="note"><strong>225 free mysteries</strong> · No ads · Play offline<br><span>Optional one-time unlock. No subscriptions.</span></p>
 </div>
 </section>
 <section class="inside"><div class="wrap">
 <p class="label">Inside Little Detective</p>
 <h2>Every picture holds a clue.</h2>
-<p>Pick a world, listen to the question and tap the picture that solves the mystery. A hint can help when a clue is hard to spot. After each answer, discover why the clue fits.</p>
+<p>Even before they can read, children can listen to a question, tap their answer and discover how the clues fit together.</p>
 <div class="gallery" tabindex="0" role="region" aria-label="Google Play screenshots. Swipe or scroll to explore.">
 <img src="worlds.jpg" width="1080" height="1920" loading="lazy" alt="Explore adventure worlds in Little Detective">
 <img src="mysteries.jpg" width="1080" height="1920" loading="lazy" alt="Solve picture mysteries by looking for clues in watercolor scenes">
@@ -113,7 +142,7 @@ footer{justify-content:center}
 <p class="label">For parents</p>
 <h2>What’s included for free?</h2>
 <p>Start with 225 mysteries across 15 worlds. Children can earn 75 more mysteries in five gift worlds as they play. An optional one-time purchase unlocks all 1,575 mysteries across 105 worlds for life.</p>
-<a class="cta" href="https://play.google.com/store/apps/details?id=com.littledetective.app">Get Little Detective on Google Play</a>
+<a class="cta parents-link" href="https://play.google.com/store/apps/details?id=com.littledetective.app&amp;utm_source=little_detective_site&amp;utm_medium=referral&amp;utm_campaign=cake_parents&amp;referrer=utm_source%3Dlittle_detective_site%26utm_medium%3Dreferral%26utm_campaign%3Dcake_parents">Get it free on Google Play</a>
 <p>Available in 10 languages on Android. Read-aloud questions use a matching voice installed on your device.</p>
 </section>
 </main>
@@ -122,6 +151,7 @@ footer{justify-content:center}
 const choices=document.querySelectorAll('.answers button');
 choices.forEach((button,i)=>button.addEventListener('click',()=>{
   choices.forEach(item=>{item.setAttribute('aria-pressed',String(item===button));item.classList.toggle('correct',item===button&&i===1)});
+  document.querySelector('.download .cta').lastChild.textContent=i===1?'Play more on Google Play':'Get it free on Google Play';
   document.getElementById('answer').textContent=button.dataset.hint;
 }));
 </script>
