@@ -156,7 +156,7 @@ footer a+a{margin-left:18px}
 <p>Available in 10 languages on Android. Read-aloud questions use a matching voice installed on your device.</p>
 </section>
 </main>
-<footer><span>© Windau Studios</span><span><a href="https://jenswindau.github.io/little-detective-privacy/">Privacy policy</a><a href="mailto:jpw.support@gmail.com">Support</a></span><span class="click-note">When you tap Google Play, we use Google Apps Script to count taps by day, page and button. We use no cookies or visitor IDs for this count. Google processes connection details to receive the count.</span></footer>
+<footer><span>© Windau Studios</span><span><a href="https://jenswindau.github.io/little-detective-privacy/">Privacy policy</a><a href="mailto:jpw.support@gmail.com">Support</a></span><span class="click-note">We use Google Apps Script to count page views and Google Play taps by day, page and button. We use no cookies or visitor IDs for these counts. Google processes connection details when it receives a count.</span></footer>
 <script>
 const choices=document.querySelectorAll('.answers button');
 choices.forEach((button,i)=>button.addEventListener('click',()=>{
@@ -172,13 +172,45 @@ choices.forEach((button,i)=>button.addEventListener('click',()=>{
 }));
 </script>
 <script>
-// Count only real activations of the two Play links. Never block navigation.
+// One visible document, one possible conversion. Both flags live only in this tab.
 (() => {
   const host = location.hostname;
   const test = new URLSearchParams(location.search).get('ld_test') === '1';
   if (host !== 'jenswindau.github.io' &&
       !(test && ['localhost','127.0.0.1'].includes(host))) return;
   const endpoint = 'https://script.google.com/macros/s/AKfycbxfkAAzTOHK0fXVkTMmvhdAUyWOfYbIh_72_Q_5X38J-Cwu-Tqck3uCh96LmRvjfosY/exec';
+  let viewed = false, clicked = false, viewDay = null;
+  const optedOut = () => navigator.globalPrivacyControl === true ||
+    ['1','yes'].includes(navigator.doNotTrack) || window.doNotTrack === '1';
+  function send(label) {
+    try {
+      fetch(endpoint, {
+        method: 'POST', body: (test ? 'test:' : '') + label,
+        mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer',
+        keepalive: true
+      }).catch(() => {});
+    } catch (_) {}
+  }
+  function pacificDay() {
+    try {
+      const f = new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',
+        year:'numeric',month:'numeric',day:'numeric'});
+      const parts = {};
+      f.formatToParts(new Date()).forEach(p => { parts[p.type] = p.value; });
+      return Date.UTC(+parts.year,+parts.month-1,+parts.day) / 86400000;
+    } catch (_) { return null; }
+  }
+  function visibleView() {
+    if (viewed || optedOut() || document.prerendering ||
+        document.visibilityState !== 'visible') return;
+    viewed = true;
+    viewDay = pacificDay();
+    send('view:cake');
+  }
+  document.addEventListener('visibilitychange', visibleView);
+  document.addEventListener('prerenderingchange', visibleView);
+  window.addEventListener('pageshow', visibleView);
+  visibleView();
   function observe(selector, label) {
     const link = document.querySelector(selector);
     if (!link) return;
@@ -186,18 +218,16 @@ choices.forEach((button,i)=>button.addEventListener('click',()=>{
     function record(event) {
       if (!event.isTrusted || event.defaultPrevented || event.altKey ||
           event.button !== (event.type === 'auxclick' ? 1 : 0) ||
-          navigator.globalPrivacyControl === true ||
-          ['1','yes'].includes(navigator.doNotTrack) || window.doNotTrack === '1') return;
+          optedOut()) return;
+      visibleView();
+      if (!viewed) return;
       const now = performance.now();
       if (now - last < 800) return;
       last = now;
-      try {
-        fetch(endpoint, {
-          method: 'POST', body: (test ? 'test:' : '') + label,
-          mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer',
-          keepalive: true
-        }).catch(() => {});
-      } catch (_) {}
+      const age = clicked || viewDay === null ? 0 : (pacificDay() ?? viewDay) - viewDay;
+      const prefix = clicked ? '' : age === 1 ? 'prior:' : age === 0 ? 'first:' : '';
+      clicked = true;
+      send(prefix + label);
     }
     link.addEventListener('click', record, {passive:true});
     link.addEventListener('auxclick', record, {passive:true});
