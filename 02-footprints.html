@@ -112,6 +112,7 @@ footer a+a{margin-left:18px}
   .case{max-width:clamp(268px,calc(135svh - 245px),360px)}
   .cta{font-size:14px}
 }
+.click-note{flex:1 0 100%;font-size:13px;line-height:1.5;text-align:center;text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -155,7 +156,7 @@ footer a+a{margin-left:18px}
 <p>Available in 10 languages on Android. Read-aloud questions use a matching voice installed on your device.</p>
 </section>
 </main>
-<footer><span>© Windau Studios</span><span><a href="https://jenswindau.github.io/little-detective-privacy/">Privacy policy</a><a href="mailto:jpw.support@gmail.com">Support</a></span></footer>
+<footer><span>© Windau Studios</span><span><a href="https://jenswindau.github.io/little-detective-privacy/">Privacy policy</a><a href="mailto:jpw.support@gmail.com">Support</a></span><span class="click-note">When you tap Google Play, we use Google Apps Script to count taps by day, page and button. We use no cookies or visitor IDs for this count. Google processes connection details to receive the count.</span></footer>
 <script>
 const choices=document.querySelectorAll('.answers button');
 choices.forEach((button,i)=>button.addEventListener('click',()=>{
@@ -169,6 +170,41 @@ choices.forEach((button,i)=>button.addEventListener('click',()=>{
   const overflow=bottom+10-document.documentElement.clientHeight;
   if(overflow>0) window.scrollBy(0,Math.min(overflow,Math.max(0,button.getBoundingClientRect().top-10)));
 }));
+</script>
+<script>
+// Count only real activations of the two Play links. Never block navigation.
+(() => {
+  const host = location.hostname;
+  const test = new URLSearchParams(location.search).get('ld_test') === '1';
+  if (host !== 'jenswindau.github.io' &&
+      !(test && ['localhost','127.0.0.1'].includes(host))) return;
+  const endpoint = 'https://script.google.com/macros/s/AKfycbxfkAAzTOHK0fXVkTMmvhdAUyWOfYbIh_72_Q_5X38J-Cwu-Tqck3uCh96LmRvjfosY/exec';
+  function observe(selector, label) {
+    const link = document.querySelector(selector);
+    if (!link) return;
+    let last = -Infinity;
+    function record(event) {
+      if (!event.isTrusted || event.defaultPrevented || event.altKey ||
+          event.button !== (event.type === 'auxclick' ? 1 : 0) ||
+          navigator.globalPrivacyControl === true ||
+          ['1','yes'].includes(navigator.doNotTrack) || window.doNotTrack === '1') return;
+      const now = performance.now();
+      if (now - last < 800) return;
+      last = now;
+      try {
+        fetch(endpoint, {
+          method: 'POST', body: (test ? 'test:' : '') + label,
+          mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer',
+          keepalive: true
+        }).catch(() => {});
+      } catch (_) {}
+    }
+    link.addEventListener('click', record, {passive:true});
+    link.addEventListener('auxclick', record, {passive:true});
+  }
+  observe('.download .cta', 'ld02_footprints_main');
+  observe('.parents-link', 'ld02_footprints_parents');
+})();
 </script>
 </body>
 </html>
