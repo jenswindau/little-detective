@@ -27,6 +27,7 @@ p{margin:10px auto}
 .note{font-size:.9rem;line-height:1.55}
 .help{border-top:1px solid #e0cfaa;padding:16px 0 0;margin:20px auto 0;font-size:.9rem;color:#475c50;text-wrap:balance}
 @media(max-height:600px){main{padding-top:10px}img{max-height:22vh}.get{margin-top:12px}.age{margin-top:10px}.help{margin-top:12px;padding-top:10px}}
+.privacy{font-size:.76rem;color:#55665c;line-height:1.45;margin:14px auto 0;max-width:48ch;text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -38,6 +39,71 @@ p{margin:10px auto}
   <a class="get" href="https://play.google.com/store/apps/details?id=com.littledetective.app&amp;utm_source=instagram&amp;utm_medium=organic_social&amp;utm_campaign=ld_ig_profile&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dorganic_social%26utm_campaign%3Dld_ig_profile"><svg width="19" height="22" viewBox="0 0 19 22" aria-hidden="true"><path d="M1 1v20L18 11z" fill="#ffda85"/></svg>Get it on Google Play</a>
   <p class="note"><strong>No ads · Play offline</strong><br>Optional one-time unlock. No subscriptions.</p>
   <p class="help">If the store doesn’t open, search Google Play for <strong>Little Detective: Kids Puzzles</strong>.</p>
+  <p class="privacy">We count page views and Play taps by day, without cookies or visitor IDs. Google Apps Script processes connection details to receive these counts.</p>
 </main>
+<script>
+// One visible document, one possible conversion. Both flags live only in this tab.
+(() => {
+  const host = location.hostname;
+  const test = new URLSearchParams(location.search).get('ld_test') === '1';
+  if (host !== 'jenswindau.github.io' &&
+      !(test && ['localhost','127.0.0.1'].includes(host))) return;
+  const endpoint = 'https://script.google.com/macros/s/AKfycbxfkAAzTOHK0fXVkTMmvhdAUyWOfYbIh_72_Q_5X38J-Cwu-Tqck3uCh96LmRvjfosY/exec';
+  let viewed = false, clicked = false, viewDay = null;
+  const optedOut = () => navigator.globalPrivacyControl === true ||
+    ['1','yes'].includes(navigator.doNotTrack) || window.doNotTrack === '1';
+  function send(label) {
+    try {
+      fetch(endpoint, {
+        method: 'POST', body: (test ? 'test:' : '') + label,
+        mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer',
+        keepalive: true
+      }).catch(() => {});
+    } catch (_) {}
+  }
+  function pacificDay() {
+    try {
+      const f = new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',
+        year:'numeric',month:'numeric',day:'numeric'});
+      const parts = {};
+      f.formatToParts(new Date()).forEach(p => { parts[p.type] = p.value; });
+      return Date.UTC(+parts.year,+parts.month-1,+parts.day) / 86400000;
+    } catch (_) { return null; }
+  }
+  function visibleView() {
+    if (viewed || optedOut() || document.prerendering ||
+        document.visibilityState !== 'visible') return;
+    viewed = true;
+    viewDay = pacificDay();
+    send('view:ld_ig_profile');
+  }
+  document.addEventListener('visibilitychange', visibleView);
+  document.addEventListener('prerenderingchange', visibleView);
+  window.addEventListener('pageshow', visibleView);
+  visibleView();
+  function observe(selector, label) {
+    const link = document.querySelector(selector);
+    if (!link) return;
+    let last = -Infinity;
+    function record(event) {
+      if (!event.isTrusted || event.defaultPrevented || event.altKey ||
+          event.button !== (event.type === 'auxclick' ? 1 : 0) ||
+          optedOut()) return;
+      visibleView();
+      if (!viewed) return;
+      const now = performance.now();
+      if (now - last < 800) return;
+      last = now;
+      const age = clicked || viewDay === null ? 0 : (pacificDay() ?? viewDay) - viewDay;
+      const prefix = clicked ? '' : age === 1 ? 'prior:' : age === 0 ? 'first:' : '';
+      clicked = true;
+      send(prefix + label);
+    }
+    link.addEventListener('click', record, {passive:true});
+    link.addEventListener('auxclick', record, {passive:true});
+  }
+  observe('.get', 'ld_ig_profile_main');
+})();
+</script>
 </body>
 </html>
